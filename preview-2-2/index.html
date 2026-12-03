@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JustAura Studio — Designed to be felt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141413;color:#f3f1eb;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}main{max-width:1180px;margin:auto;padding:clamp(20px,4vw,64px)}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #47463f;padding-bottom:16px}.studio{font-weight:600;letter-spacing:.05em}h1{font:normal clamp(32px,4vw,60px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:24px 0 18px}nav{gap:4px}button{font:inherit;font-size:13px;border:1px solid #67665c;border-radius:20px;color:inherit;background:transparent;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{background:#efece3;color:#141413}video{display:block;background:#090909;object-fit:contain;width:100%;max-height:72vh;aspect-ratio:16/9}video.portrait{width:auto;max-width:100%;height:68vh;aspect-ratio:9/16;margin:auto}footer{margin-top:14px;color:#bdbbb2;font-size:13px}footer a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #dfb963;outline-offset:3px}@media(max-width:480px){main{padding:16px}button{padding:7px 9px}h1{margin:20px 0}}
+
+.work{margin-top:clamp(44px,7vw,88px);border-top:1px solid #47463f}
+.work h2{font:normal clamp(29px,4vw,46px)/1.15 Georgia,serif;letter-spacing:-.035em;margin:28px 0}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.projects h3{font-size:20px;font-weight:500;margin:12px 0 4px}
+.projects p{margin:0;color:#bdbbb2;font-size:14px}
+@media(max-width:650px){.projects{grid-template-columns:1fr}}
+.author{max-width:62ch;line-height:1.55;color:#d8d6cf;margin:-8px 0 28px}.projects .credit{margin-top:6px;line-height:1.5}.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}.contacts h3{font-size:17px;margin:0 0 8px}.contacts a{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;color:inherit;padding:8px 0;text-underline-offset:4px}
+</style>
+<main><header><span class="studio">JustAura Studio</span><nav aria-label="Formato del showreel"><button id="h" type="button">Horizontal</button><button id="v" type="button">Vertical</button></nav></header>
+<h1 lang="en">Designed to be felt</h1>
+<video controls playsinline preload="metadata" aria-label="Showreel de JustAura Studio"></video>
+<footer><span id="info" aria-live="polite"></span><a id="direct">Abrir video</a></footer><section class="work" aria-labelledby="projects-title"><h2 id="projects-title">Proyectos seleccionados</h2><p class="author">Soy Jordy Alejandro. Creé estas cuatro piezas de principio a fin, desde la planeación hasta la entrega final.</p><div class="projects"><article><video controls playsinline preload="none" poster="portadas/biovantix.jpg" src="videos/comercial_biovantix_v1 (1080p).mp4" aria-label="Biovantix, proyecto completo"></video><h3>Biovantix</h3><p>Comercial de producto</p></article>
+<article><video controls playsinline preload="none" poster="portadas/eco-scan.jpg" src="videos/eco scan.mp4" aria-label="Eco Scan, proyecto completo"></video><h3>Eco Scan</h3><p>Diseño de interfaz</p></article>
+<article><video controls playsinline preload="none" poster="portadas/protocolo.jpg" src="videos/PROTOCOLO CERO.mp4" aria-label="Protocolo Cero, proyecto completo"></video><h3>Protocolo Cero</h3><p>Narrativa y efectos visuales</p></article>
+<article><video controls playsinline preload="none" poster="portadas/sanando.jpg" src="videos/sanando_en_voz_alta_v1 (2160p).mp4" aria-label="Sanando en Voz Alta, proyecto completo"></video><h3>Sanando en Voz Alta</h3><p>Identidad en movimiento</p><p class="credit">Trabajé a partir del logo que me entregaron. Lo corregí, lo adapté para la animación y produje la pieza final.</p></article></div></section><section class="work" aria-labelledby="contacto"><h2 id="contacto">Contacto</h2><div class="contacts"><div><h3>JustAura Studio</h3><a href="mailto:justaura.studio@gmail.com">justaura.studio@gmail.com</a><a href="https://www.instagram.com/justaura.studio/">Instagram · @justaura.studio</a></div><div><h3>Jordy Alejandro</h3><a href="mailto:jordyalejandro1994@gmail.com">jordyalejandro1994@gmail.com</a><a href="https://www.instagram.com/jordy_alejandr0/">Instagram · @jordy_alejandr0</a></div></div></section></main>
+<script>
+const films = {
+ h: {file:'videos/JUST_AURA_SHOWREEL_HORIZONTAL_V13.mp4', poster:'horizontal.jpg', label:'Showreel · 30 s'},
+ v: {file:'videos/JustAura-Vertical-Ghost-V3.mp4', poster:'vertical.jpg', label:'Showreel · 20 s'}
+};
+const player = document.querySelector('video');
+let current;
+function selectFilm(key) {
+ if(current === key) return;
+ current = key;
+ const film = films[key];
+ player.pause();
+ player.classList.toggle('portrait',key === 'v');
+ player.poster = film.poster;
+ player.src = film.file;
+ document.querySelector('#direct').href = film.file;
+ document.querySelector('#info').textContent = film.label;
+ for(const id of Object.keys(films)) document.getElementById(id).setAttribute('aria-pressed',String(id === key));
+}
+for(const id of Object.keys(films)) document.getElementById(id).onclick = () => selectFilm(id);
+selectFilm(matchMedia('(max-width: 700px) and (orientation: portrait)').matches ? 'v' : 'h');
+document.addEventListener('play', event => {
+ if (!(event.target instanceof HTMLVideoElement)) return;
+ for (const video of document.querySelectorAll('video')) {
+   if (video !== event.target && !video.paused) video.pause();
+ }
+}, true);
+</script></html>
